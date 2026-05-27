@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets — Portfolio BTS SIO SISR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 1.5rem 4%;
+    }
+    .filter-btn {
+      background: var(--gray-2);
+      color: #ccc;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.4rem 1.1rem;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 6px;
+      padding: 0 4% 2rem;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 16/10;
+      background: var(--gray-2);
+      transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1),
+                  z-index 0s 0.35s,
+                  box-shadow 0.35s ease;
+      z-index: 1;
+    }
+    .project-card:hover {
+      transform: scale(1.08);
+      z-index: 50;
+      transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1),
+                  z-index 0s 0s,
+                  box-shadow 0.35s ease;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+
+    .project-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: rgba(255,255,255,0.07);
+      transition: var(--transition);
+    }
+    .project-card:hover .project-bg { color: rgba(255,255,255,0.12); }
+
+    .project-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 55%);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem;
+      transform: translateY(0);
+      transition: transform var(--transition);
+    }
+
+    .project-cat {
+      font-size: 0.68rem;
+      color: var(--red);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .project-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .project-desc {
+      font-size: 0.78rem;
+      color: #ccc;
+      line-height: 1.4;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.3s ease 0.1s, max-height 0.3s ease;
+    }
+    .project-card:hover .project-desc { opacity: 1; max-height: 60px; }
+
+    .project-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+      opacity: 0;
+      transition: opacity 0.3s ease 0.15s;
+    }
+    .project-card:hover .project-tags { opacity: 1; }
+
+    .project-actions {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      display: flex;
+      gap: 0.4rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .project-card:hover .project-actions { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="page-loader" id="loader"><div class="loader-logo">SISR</div></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="navbar dark" id="navbar">
+  <a href="index.html" class="nav-logo">T<span>ON</span>NOM</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="parcours.html">Parcours</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="synthese.html">Synthèse</a></li>
+    <li><a href="projets.html" class="active">Projets</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero pt-nav">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80');"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow"><i class="fas fa-film"></i> &nbsp; Ma filmographie</p>
+    <h1>Mes Projets &amp; TP</h1>
+    <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+      <span class="badge badge-red">12 Projets</span>
+      <span class="badge badge-green">BTS SIO SISR</span>
+      <span style="color:#aaa;font-size:0.9rem;">Réseaux · Systèmes · Sécurité · Supervision</span>
+    </div>
+  </div>
+</div>
+
+<main style="padding-bottom:4rem;">
+
+  <!-- Filtres -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filter('all', this)">Tout</button>
+    <button class="filter-btn" onclick="filter('reseaux', this)"><i class="fas fa-network-wired"></i> Réseaux</button>
+    <button class="filter-btn" onclick="filter('systemes', this)"><i class="fas fa-server"></i> Systèmes</button>
+    <button class="filter-btn" onclick="filter('securite', this)"><i class="fas fa-shield-alt"></i> Sécurité</button>
+    <button class="filter-btn" onclick="filter('supervision', this)"><i class="fas fa-chart-line"></i> Supervision</button>
+    <button class="filter-btn" onclick="filter('virt', this)"><i class="fas fa-cube"></i> Virtualisation</button>
+  </div>
+
+  <!-- Grille projets -->
+  <div class="projects-grid" id="projectsGrid">
+
+    <!-- TP VLAN -->
+    <div class="project-card" data-cat="reseaux" onclick="openProject('vlan')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+        <i class="fas fa-project-diagram"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Réseaux</div>
+        <div class="project-title">TP VLAN & Routage Inter-VLAN</div>
+        <div class="project-desc">Configuration de VLANs sur switches Cisco, routage inter-VLAN router-on-a-stick, ACL de filtrage.</div>
+        <div class="project-tags">
+          <span class="card-tag">VLAN</span><span class="card-tag">Cisco IOS</span><span class="card-tag">ACL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Directory -->
+    <div class="project-card" data-cat="systemes" onclick="openProject('ad')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#0d1b2e,#1e3d5c);">
+        <i class="fab fa-windows"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Systèmes</div>
+        <div class="project-title">Infrastructure Active Directory</div>
+        <div class="project-desc">Déploiement AD DS, création domaine, OU, GPO, DHCP et DNS intégrés.</div>
+        <div class="project-tags">
+          <span class="card-tag">AD DS</span><span class="card-tag">GPO</span><span class="card-tag">DNS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- pfSense -->
+    <div class="project-card" data-cat="securite" onclick="openProject('firewall')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a0a0a,#3d1010);">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Sécurité</div>
+        <div class="project-title">Pare-feu pfSense & DMZ</div>
+        <div class="project-desc">Configuration pfSense : règles de filtrage, NAT, DMZ, VPN IPsec site-à-site.</div>
+        <div class="project-tags">
+          <span class="card-tag">pfSense</span><span class="card-tag">NAT</span><span class="card-tag">VPN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linux Server -->
+    <div class="project-card" data-cat="systemes" onclick="openProject('linux')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a1600,#3d3500);">
+        <i class="fab fa-linux"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Systèmes</div>
+        <div class="project-title">Serveur Linux Debian — Apache</div>
+        <div class="project-desc">Administration Debian 12, serveur Apache, RAID logiciel, gestion des droits, scripts Bash.</div>
+        <div class="project-tags">
+          <span class="card-tag">Debian</span><span class="card-tag">Apache</span><span class="card-tag">RAID</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nagios -->
+    <div class="project-card" data-cat="supervision" onclick="openProject('nagios')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#0a1a0a,#103d10);">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Supervision</div>
+        <div class="project-title">Supervision Nagios Core</div>
+        <div class="project-desc">Déploiement Nagios, configuration SNMP, NRPE, alertes mail, dashboard.</div>
+        <div class="project-tags">
+          <span class="card-tag">Nagios</span><span class="card-tag">SNMP</span><span class="card-tag">NRPE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VMware -->
+    <div class="project-card" data-cat="virt" onclick="openProject('vmware')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#0a0a1a,#10103d);">
+        <i class="fas fa-cube"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Virtualisation</div>
+        <div class="project-title">Infrastructure VMware ESXi</div>
+        <div class="project-desc">Déploiement ESXi, création VMs, vSwitch, gestion snapshots et templates OVA.</div>
+        <div class="project-tags">
+          <span class="card-tag">ESXi</span><span class="card-tag">vSphere</span><span class="card-tag">OVA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OSPF -->
+    <div class="project-card" data-cat="reseaux" onclick="openProject('ospf')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a0d00,#3d2000);">
+        <i class="fas fa-route"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Réseaux</div>
+        <div class="project-title">Routage Dynamique OSPF</div>
+        <div class="project-desc">Configuration OSPF multi-zones sur routeurs Cisco, redistribution de routes.</div>
+        <div class="project-tags">
+          <span class="card-tag">OSPF</span><span class="card-tag">Areas</span><span class="card-tag">Cisco</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zabbix -->
+    <div class="project-card" data-cat="supervision" onclick="openProject('zabbix')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#001a1a,#003d3d);">
+        <i class="fas fa-tachometer-alt"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Supervision</div>
+        <div class="project-title">Dashboard Zabbix</div>
+        <div class="project-desc">Déploiement Zabbix Server, agents, templates, graphes et triggers d'alertes.</div>
+        <div class="project-tags">
+          <span class="card-tag">Zabbix</span><span class="card-tag">Agents</span><span class="card-tag">Triggers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OpenVPN -->
+    <div class="project-card" data-cat="securite" onclick="openProject('openvpn')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a0a1a,#2d1040);">
+        <i class="fas fa-lock"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Sécurité</div>
+        <div class="project-title">VPN OpenVPN Client-Serveur</div>
+        <div class="project-desc">Mise en place OpenVPN, PKI interne, certificats clients, authentification 2FA.</div>
+        <div class="project-tags">
+          <span class="card-tag">OpenVPN</span><span class="card-tag">PKI</span><span class="card-tag">2FA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PowerShell -->
+    <div class="project-card" data-cat="systemes" onclick="openProject('ps')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#000d1a,#001a3d);">
+        <i class="fas fa-terminal"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Systèmes</div>
+        <div class="project-title">Scripts PowerShell AD</div>
+        <div class="project-desc">Automatisation gestion utilisateurs AD : création en masse, rapports, GPO via script.</div>
+        <div class="project-tags">
+          <span class="card-tag">PowerShell</span><span class="card-tag">AD</span><span class="card-tag">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wireshark -->
+    <div class="project-card" data-cat="reseaux" onclick="openProject('wireshark')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#001a0d,#003d1a);">
+        <i class="fas fa-eye"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Réseaux · Sécurité</div>
+        <div class="project-title">Analyse Wireshark & PCAP</div>
+        <div class="project-desc">Capture et analyse de trames réseau, identification de protocoles, détection d'anomalies.</div>
+        <div class="project-tags">
+          <span class="card-tag">Wireshark</span><span class="card-tag">PCAP</span><span class="card-tag">Analyse</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLPI -->
+    <div class="project-card" data-cat="systemes" onclick="openProject('glpi')">
+      <div class="project-bg" style="background:linear-gradient(135deg,#1a0a00,#3d1e00);">
+        <i class="fas fa-ticket-alt"></i>
+      </div>
+      <div class="project-gradient"></div>
+      <div class="project-actions">
+        <button class="card-btn play" style="width:28px;height:28px;font-size:0.75rem;"><i class="fas fa-play"></i></button>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Systèmes · Helpdesk</div>
+        <div class="project-title">Déploiement GLPI + OCS Inventory</div>
+        <div class="project-desc">Installation GLPI, inventaire automatique avec OCS, gestion des tickets et du parc.</div>
+        <div class="project-tags">
+          <span class="card-tag">GLPI</span><span class="card-tag">OCS</span><span class="card-tag">Inventaire</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /projects-grid -->
+</main>
+
+<footer>
+  <div class="footer-bottom" style="padding:0 4%;">
+    <span>© 2024–2026 Prénom NOM — BTS SIO SISR</span>
+    <span><a href="index.html" style="color:#808080;">← Retour Accueil</a></span>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-thumb">
+      <div id="modalBg" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;color:rgba(255,255,255,0.1);"></div>
+      <div class="modal-thumb-gradient"></div>
+      <button class="modal-thumb-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+        <button class="btn btn-primary" style="padding:0.5rem 1.2rem;font-size:0.85rem;"><i class="fas fa-play"></i> Voir le TP</button>
+        <button class="card-btn add"><i class="fas fa-download"></i></button>
+      </div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-meta" id="modalMeta"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div id="modalTags" class="card-tags" style="gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollProgress').style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+});
+window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 800));
+
+// Filter
+function filter(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.opacity = show ? '1' : '0.2';
+    c.style.pointerEvents = show ? '' : 'none';
+    c.style.transform = show ? '' : 'scale(0.95)';
+  });
+}
+
+// Projects data
+const projects = {
+  vlan:      { title:'TP VLAN & Routage Inter-VLAN',       meta:'Réseaux · Cisco Packet Tracer · 1ère année',                        icon:'fa-project-diagram', bg:'135deg,#1a1a2e,#16213e', desc:'Configuration de VLANs sur switches Cisco Catalyst en mode CLI. Mise en place du trunk 802.1Q, routage inter-VLAN "router-on-a-stick" et filtrage du trafic avec des ACL standard et étendues.', tags:['VLAN','802.1Q','Trunk','Inter-VLAN','ACL','Cisco IOS'] },
+  ad:        { title:'Infrastructure Active Directory',     meta:'Systèmes · Windows Server 2022 · 1ère année',                      icon:'fa-server',           bg:'135deg,#0d1b2e,#1e3d5c', desc:'Déploiement complet d\'un contrôleur de domaine Windows Server 2022. Création de l\'arborescence OU, gestion des comptes utilisateurs et groupes, application de GPO de sécurité et configuration du DHCP/DNS intégrés.', tags:['AD DS','GPO','DHCP','DNS','OU','WS 2022'] },
+  firewall:  { title:'Pare-feu pfSense & DMZ',             meta:'Sécurité · pfSense 2.7 · 2ème année',                              icon:'fa-shield-alt',       bg:'135deg,#1a0a0a,#3d1010', desc:'Installation et configuration d\'un pare-feu pfSense sur une infrastructure virtualisée. Définition de règles de filtrage entrante/sortante, mise en place d\'une DMZ, NAT et tunnel VPN IPsec site-à-site vers un partenaire.', tags:['pfSense','Firewall','NAT','DMZ','VPN IPsec','Règles'] },
+  linux:     { title:'Serveur Linux Debian 12',            meta:'Systèmes · Debian 12 Bookworm · 1ère année',                       icon:'fab fa-linux',        bg:'135deg,#1a1600,#3d3500', desc:'Administration complète d\'un serveur Debian 12 : configuration réseau statique, installation d\'Apache, sécurisation SSH (clés, fail2ban), mise en place d\'un RAID 1 logiciel, scripts Bash d\'automatisation et planification Cron.', tags:['Debian 12','Apache','SSH','RAID 1','Bash','Cron','fail2ban'] },
+  nagios:    { title:'Supervision Nagios Core',            meta:'Supervision · Nagios Core 4 · 2ème année',                         icon:'fa-chart-line',       bg:'135deg,#0a1a0a,#103d10', desc:'Déploiement de Nagios Core sur Debian. Configuration des hôtes et services à surveiller (ping, HTTP, charge CPU, espace disque). Mise en place de NRPE pour les agents Linux, SNMP pour les équipements Cisco, alertes par email.', tags:['Nagios Core','SNMP','NRPE','Email','Dashboard','Plugins'] },
+  vmware:    { title:'Infrastructure VMware ESXi',         meta:'Virtualisation · VMware ESXi 8 · 2ème année',                      icon:'fa-cube',             bg:'135deg,#0a0a1a,#10103d', desc:'Installation de VMware ESXi sur serveur physique. Création et configuration de machines virtuelles Windows/Linux, gestion du stockage (datastore), configuration du réseau virtuel (vSwitch, port groups), gestion des snapshots et export OVA.', tags:['ESXi','vSphere','vSwitch','Datastore','Snapshot','OVA'] },
+  ospf:      { title:'Routage Dynamique OSPF',             meta:'Réseaux · Cisco IOS · 1ère année',                                 icon:'fa-route',            bg:'135deg,#1a0d00,#3d2000', desc:'Configuration du protocole de routage dynamique OSPF sur une topologie multi-routeurs Cisco. Création de zones OSPF (backbone area 0 et zones stub), redistribution de routes statiques et ajustement des coûts.', tags:['OSPF','Area 0','Stub','Cisco IOS','Redistribution'] },
+  zabbix:    { title:'Dashboard Zabbix',                   meta:'Supervision · Zabbix 6.x · 2ème année',                            icon:'fa-tachometer-alt',   bg:'135deg,#001a1a,#003d3d', desc:'Déploiement de Zabbix Server avec base MySQL. Installation des agents Zabbix sur les hôtes Linux et Windows, utilisation des templates prédéfinis, création de dashboards personnalisés et configuration des triggers d\'alerte.', tags:['Zabbix','Agents','Templates','MySQL','Triggers','Dashboard'] },
+  openvpn:   { title:'VPN OpenVPN Client-Serveur',         meta:'Sécurité · OpenVPN · 2ème année',                                  icon:'fa-lock',             bg:'135deg,#1a0a1a,#2d1040', desc:'Mise en place d\'un serveur OpenVPN. Création d\'une PKI interne avec EasyRSA, génération des certificats serveur et clients, configuration du tunnel TLS, test de connectivité et sécurisation de l\'accès.', tags:['OpenVPN','PKI','EasyRSA','TLS','Certificats'] },
+  ps:        { title:'Scripts PowerShell AD',              meta:'Systèmes · PowerShell 7 · 2ème année',                             icon:'fa-terminal',         bg:'135deg,#000d1a,#001a3d', desc:'Développement de scripts PowerShell pour l\'administration Active Directory : création en masse d\'utilisateurs depuis CSV, génération de rapports d\'activité, application automatique de GPO et gestion des mots de passe expirés.', tags:['PowerShell','AD','CSV','Automation','Rapports'] },
+  wireshark: { title:'Analyse Wireshark & PCAP',           meta:'Réseaux · Sécurité · Wireshark · 1ère année',                     icon:'fa-eye',              bg:'135deg,#001a0d,#003d1a', desc:'Capture et analyse approfondie de trames réseau avec Wireshark. Identification des protocoles (TCP, UDP, HTTP, DNS, ARP), application de filtres d\'affichage, détection d\'anomalies et reconstruction de sessions.', tags:['Wireshark','PCAP','Filtres','TCP/IP','Analyse protocolaire'] },
+  glpi:      { title:'Déploiement GLPI + OCS Inventory',   meta:'Systèmes · GLPI 10 · OCS Inventory 2 · 2ème année',               icon:'fa-ticket-alt',       bg:'135deg,#1a0a00,#3d1e00', desc:'Installation et configuration de GLPI comme solution ITSM. Intégration avec OCS Inventory pour l\'inventaire automatique du parc. Création de catégories de tickets, gestion des SLA et tableau de bord technicien.', tags:['GLPI 10','OCS Inventory','ITSM','Helpdesk','Inventaire','SLA'] },
+};
+
+function openProject(key) {
+  const d = projects[key];
+  if (!d) return;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalMeta').textContent  = d.meta;
+  document.getElementById('modalDesc').textContent  = d.desc;
+  document.getElementById('modalBg').style.background = `linear-gradient(${d.bg})`;
+  document.getElementById('modalBg').innerHTML = `<i class="${d.icon}" style="font-size:5rem;color:rgba(255,255,255,0.12);"></i>`;
+  document.getElementById('modalTags').innerHTML = d.tags.map(t => `<span class="card-tag">${t}</span>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

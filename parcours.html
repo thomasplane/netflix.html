@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parcours — Portfolio BTS SIO SISR</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<div class="page-loader" id="loader"><div class="loader-logo">SISR</div></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav class="navbar dark" id="navbar">
+  <a href="index.html" class="nav-logo">T<span>ON</span>NOM</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="parcours.html" class="active">Parcours</a></li>
+    <li><a href="competences.html">Compétences</a></li>
+    <li><a href="synthese.html">Synthèse</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero pt-nav">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80');"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow"><i class="fas fa-route"></i> &nbsp; Ma série en cours</p>
+    <h1>Mon Parcours</h1>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <span class="badge badge-red">2 Saisons</span>
+      <span class="badge badge-green">En cours</span>
+      <span style="color:#aaa;font-size:0.9rem;">2024 – 2026 · Lycée [Nom]</span>
+    </div>
+    <p style="color:#ccc;max-width:550px;margin-top:0.75rem;font-size:0.95rem;">
+      Deux ans de formation intensive en administration systèmes et réseaux. Chaque
+      épisode représente une étape clé de mon parcours scolaire et professionnel.
+    </p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container" style="padding-top:2rem;padding-bottom:4rem;">
+
+  <!-- Season selector -->
+  <div class="season-selector">
+    <button class="season-btn active" id="s1btn" onclick="showSeason(1)">
+      <i class="fas fa-graduation-cap"></i> &nbsp;Saison 1 — 1ère année BTS
+    </button>
+    <button class="season-btn" id="s2btn" onclick="showSeason(2)">
+      <i class="fas fa-star"></i> &nbsp;Saison 2 — 2ème année BTS
+    </button>
+  </div>
+
+  <!-- ════ SAISON 1 ════ -->
+  <div id="season1">
+
+    <div style="margin-bottom:1rem;color:#808080;font-size:0.85rem;">
+      <strong style="color:#e5e5e5;">Saison 1</strong> · 6 Épisodes · BTS SIO SISR — Première Année
+    </div>
+
+    <!-- Épisode 1 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">1</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-door-open"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Découverte de la formation SISR</span>
+          <span class="episode-date">Septembre 2024</span>
+        </div>
+        <p class="episode-desc">
+          Entrée en BTS SIO option SISR. Découverte des outils professionnels : Cisco Packet Tracer,
+          VirtualBox, environnement Linux. Premiers pas sur la configuration réseau de base.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Packet Tracer</span>
+          <span class="skill-chip">VirtualBox</span>
+          <span class="skill-chip">Linux CLI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 2 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">2</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d1117,#1e2a35);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-project-diagram"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Les fondamentaux réseaux</span>
+          <span class="episode-date">Oct – Nov 2024</span>
+        </div>
+        <p class="episode-desc">
+          Apprentissage du modèle OSI, protocoles TCP/IP, adressage IPv4/IPv6. Configuration
+          de routeurs et switches Cisco en mode CLI. Comprendre le spanning tree et les VLANs.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">TCP/IP</span>
+          <span class="skill-chip">VLAN</span>
+          <span class="skill-chip">STP</span>
+          <span class="skill-chip">Cisco IOS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 3 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">3</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#12100e,#2b4162);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fab fa-windows"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Windows Server & Active Directory</span>
+          <span class="episode-date">Nov 2024 – Jan 2025</span>
+        </div>
+        <p class="episode-desc">
+          Installation et configuration de Windows Server 2022. Déploiement d'Active Directory DS,
+          création de domaine, gestion des utilisateurs et groupes, application des GPO.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Windows Server 2022</span>
+          <span class="skill-chip">AD DS</span>
+          <span class="skill-chip">DNS</span>
+          <span class="skill-chip">DHCP</span>
+          <span class="skill-chip">GPO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 4 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">4</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#2d1b69);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fab fa-linux"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Administration Linux Debian</span>
+          <span class="episode-date">Fév – Mars 2025</span>
+        </div>
+        <p class="episode-desc">
+          Maîtrise de l'administration Linux en ligne de commande. Configuration d'un serveur web Apache,
+          gestion des droits POSIX, scripting Bash, mise en place du RAID logiciel.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Debian 12</span>
+          <span class="skill-chip">Apache</span>
+          <span class="skill-chip">Bash</span>
+          <span class="skill-chip">RAID</span>
+          <span class="skill-chip">Cron</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 5 — Stage -->
+    <div class="episode-card reveal" style="border-color:rgba(229,9,20,0.3);">
+      <div class="episode-num" style="color:var(--red);">5</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a0a0a,#4a1010);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(229,9,20,0.3);">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Stage 1ère année — [Entreprise]</span>
+          <span class="episode-date">Avril – Mai 2025 <span class="badge badge-red" style="margin-left:6px;">Stage</span></span>
+        </div>
+        <p class="episode-desc">
+          Stage de 5 semaines en entreprise. Mission principale : reconfiguration de la
+          topologie réseau, câblage structured, remplacement d'équipements et assistance technique
+          utilisateurs niveau 1.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Cisco</span>
+          <span class="skill-chip">Câblage RJ45</span>
+          <span class="skill-chip">VLAN</span>
+          <span class="skill-chip">Support N1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 6 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">6</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-cube"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Virtualisation & Cloud</span>
+          <span class="episode-date">Juin 2025</span>
+        </div>
+        <p class="episode-desc">
+          Introduction à la virtualisation avec VMware Workstation et VirtualBox.
+          Création de VMs, gestion des snapshots, réseaux virtuels. Introduction aux bases du cloud Azure.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">VMware</span>
+          <span class="skill-chip">VirtualBox</span>
+          <span class="skill-chip">Azure</span>
+          <span class="skill-chip">Snapshots</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /season1 -->
+
+  <!-- ════ SAISON 2 ════ -->
+  <div id="season2" style="display:none;">
+
+    <div style="margin-bottom:1rem;color:#808080;font-size:0.85rem;">
+      <strong style="color:#e5e5e5;">Saison 2</strong> · 5 Épisodes · BTS SIO SISR — Deuxième Année
+    </div>
+
+    <!-- Épisode 1 S2 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">1</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a0a0a,#1a3a1a);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Cybersécurité & Pare-feux</span>
+          <span class="episode-date">Sept – Nov 2025</span>
+        </div>
+        <p class="episode-desc">
+          Approfondissement de la sécurité réseau : pfSense, règles de filtrage avancées,
+          VPN IPsec et OpenVPN, DMZ, IDS/IPS avec Snort.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">pfSense</span>
+          <span class="skill-chip">VPN IPsec</span>
+          <span class="skill-chip">DMZ</span>
+          <span class="skill-chip">Snort</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 2 S2 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">2</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a0a2e,#2d1b69);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Supervision & Monitoring</span>
+          <span class="episode-date">Nov 2025 – Jan 2026</span>
+        </div>
+        <p class="episode-desc">
+          Mise en place d'outils de supervision : Nagios Core, Zabbix, PRTG.
+          Configuration SNMP, création de dashboards, alertes automatiques.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Nagios</span>
+          <span class="skill-chip">Zabbix</span>
+          <span class="skill-chip">SNMP</span>
+          <span class="skill-chip">Grafana</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 3 S2 -->
+    <div class="episode-card reveal">
+      <div class="episode-num">3</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d1117,#21262d);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(255,255,255,0.15);">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Scripting PowerShell & Python</span>
+          <span class="episode-date">Jan – Mars 2026</span>
+        </div>
+        <p class="episode-desc">
+          Automatisation d'administration avec PowerShell : scripts AD, gestion des GPO,
+          rapports automatiques. Introduction au scripting Python pour la supervision réseau.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">PowerShell</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Automatisation</span>
+          <span class="skill-chip">AD Scripts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 4 S2 — Stage -->
+    <div class="episode-card reveal" style="border-color:rgba(229,9,20,0.3);">
+      <div class="episode-num" style="color:var(--red);">4</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a0a0a,#4a1010);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(229,9,20,0.3);">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Stage 2ème année — [Entreprise]</span>
+          <span class="episode-date">Avril – Mai 2026 <span class="badge badge-red" style="margin-left:6px;">Stage</span></span>
+        </div>
+        <p class="episode-desc">
+          Stage de 5 semaines centré sur la sécurité des infrastructures. Administration
+          du pare-feu d'entreprise, mise à jour des équipements, configuration VPN,
+          supervision du parc et rédaction de documentations techniques.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">pfSense</span>
+          <span class="skill-chip">VPN</span>
+          <span class="skill-chip">Nagios</span>
+          <span class="skill-chip">Documentation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Épisode 5 S2 — Fin de BTS -->
+    <div class="episode-card reveal" style="border-color:rgba(70,211,105,0.3);">
+      <div class="episode-num" style="color:#46d369;">5</div>
+      <div class="episode-thumb">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a2e0a,#1a4a1a);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:rgba(70,211,105,0.3);">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="play-overlay"><i class="fas fa-play" style="color:white;font-size:1.5rem;"></i></div>
+      </div>
+      <div class="episode-info">
+        <div class="episode-header">
+          <span class="episode-title">Fin de BTS & Perspectives</span>
+          <span class="episode-date">Juin 2026 <span class="badge badge-green" style="margin-left:6px;">À venir</span></span>
+        </div>
+        <p class="episode-desc">
+          Finalisation du portfolio, préparation des épreuves du BTS SIO. Perspectives :
+          Bachelor/Licence Pro en alternance, certifications Cisco CCNA ou CompTIA Network+.
+        </p>
+        <div class="episode-skills">
+          <span class="skill-chip">Portfolio</span>
+          <span class="skill-chip">CCNA</span>
+          <span class="skill-chip">Bachelor</span>
+          <span class="skill-chip">Alternance</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /season2 -->
+
+</main>
+
+<footer>
+  <div class="footer-bottom" style="padding:0 4%;">
+    <span>© 2024–2026 Prénom NOM — BTS SIO SISR</span>
+    <span><a href="index.html" style="color:#808080;">← Retour Accueil</a></span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollProgress').style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+});
+
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+function showSeason(n) {
+  document.getElementById('season1').style.display = n === 1 ? '' : 'none';
+  document.getElementById('season2').style.display = n === 2 ? '' : 'none';
+  document.getElementById('s1btn').classList.toggle('active', n === 1);
+  document.getElementById('s2btn').classList.toggle('active', n === 2);
+}
+
+window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 800));
+
+const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
